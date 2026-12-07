@@ -13,6 +13,10 @@ on:
         description: Whether to install ImageMagick
         required: false
         type: string
+      ruby_version:
+        description: Ruby version
+        required: false
+        type: string
     secrets:
       docker_username:
         description: Your DockerHub username
@@ -33,8 +37,8 @@ jobs:
     - name: Set up Ruby
       uses: ruby/setup-ruby@v1
       with:
-        ruby-version: '2.7'
-        bundler-cache: true # runs 'bundle install' and caches installed gems automatically
+        ruby-version: ${{ inputs.ruby_version || '2.7' }}
+        bundler-cache: true
     - name: Install ImageMagick if required
       if: inputs.install_image_magick == 'true'
       run: sudo apt update && sudo apt install imagemagick -y
