@@ -13,10 +13,6 @@ on:
         description: Whether to install ImageMagick
         required: false
         type: string
-      ruby_version:
-        description: Ruby version
-        required: false
-        type: string
     secrets:
       docker_username:
         description: Your DockerHub username
@@ -34,10 +30,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v3
+    - name: Read .ruby-version
+      id: ruby_version
+      run: echo "version=$(tr -d '[:space:]' < .ruby-version)" >> $GITHUB_OUTPUT
     - name: Set up Ruby
       uses: ruby/setup-ruby@v1
       with:
-        ruby-version: ${{ inputs.ruby_version || '2.7' }}
+        ruby-version: ${{ steps.ruby_version.outputs.version || '2.7' }}
         bundler-cache: true
     - name: Install ImageMagick if required
       if: inputs.install_image_magick == 'true'
